@@ -30,16 +30,13 @@
       "CHECKER": 0,
       "SENSE": 0,
       "CONTRACT": 0,
-      "KNOW": 18,
+      "KNOW": 3,
       "DECIDE": 0,
       "ACT": 0
     },
     "by_kind": {
       "normal": {
-        "KNOW": 12
-      },
-      "poison": {
-        "KNOW": 6
+        "KNOW": 3
       }
     },
     "first_fix": "KNOW"
