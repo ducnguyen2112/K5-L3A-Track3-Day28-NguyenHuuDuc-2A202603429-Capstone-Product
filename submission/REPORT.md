@@ -25,7 +25,7 @@
 
 ## 2. Hợp đồng giữa các phần (CP1)
 
-- Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): cả 5 ranh giới còn trượt: `giong_noi`, `anh_phieu`, `tri_thuc`, `tri_nho`, `hanh_dong`; 18/26 ca đạt, 8 ca trượt.
+- Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): cả 5 ranh giới còn trượt: `giong_noi`, `anh_phieu`, `tri_thuc`, `tri_nho`, `hanh_dong`; 19/26 ca đạt, 7 ca trượt.
 - Ca hợp đồng đáng chú ý: `hanh_dong-normal-2` có `idempotency_unstable` và `duplicate_write`: timeout xảy ra sau khi máy chủ ghi, nhưng lần thử lại đổi khóa. `tri_nho-poison-2` còn cho thấy lời khách tự khai không phải sổ cái (`untrusted_source`, `value:prior_comp`). CP1: 59 test công khai đạt.
 - Ma trận bản cuối: `all_pass` = _(điền)_
 
@@ -33,13 +33,13 @@
 
 |                                                    | Bản v0      | Bản cuối   |
 | -------------------------------------------------- | ------------ | ------------ |
-| pass@1                                             | _(điền)_ | _(điền)_ |
-| pass^3 [CI 95%]                                    | _(điền)_ | _(điền)_ |
-| pass^3 ca đúng / thiếu / độc                  | _(điền)_ | _(điền)_ |
-| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | _(điền)_ | _(điền)_ |
-| Độ trễ p50 / p95 (ms, mô phỏng)               | _(điền)_ | _(điền)_ |
+| pass@1                                             | 0.3667 (44/120 lượt) | _(điền)_ |
+| pass^3 [CI 95%]                                    | 0.3500 (14/40); [0.2213, 0.5049] | _(điền)_ |
+| pass^3 ca đúng / thiếu / độc                  | 0.3846 / 1.0000 / 0.1818 | _(điền)_ |
+| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 15.6076 | _(điền)_ |
+| Độ trễ p50 / p95 (ms, mô phỏng)               | 1703 / 2452 | _(điền)_ |
 
-- So với dự đoán 1, lỗi cộng dồn thể hiện ở đâu: _(điền)_
+- So với dự đoán 1 (0.38), thực tế pass^3 = 0.35, thấp hơn 3 điểm phần trăm. Chỉ 14/40 ca đạt đủ 3 seed (11, 22, 33), trong khi có 44/120 lượt đạt. Ca độc chỉ đạt 4/22 ca; lỗi phía trước có thể che lỗi phía sau, cần quy lỗi CP3. CP2: 10 test công khai đạt; mọi số dùng manifest `ceac5c18b393d3cdc2f31be78b57b783094903032784986fb1c325900514ef70`.
 
 ## 4. Quy lỗi (CP3)
 
