@@ -27,17 +27,17 @@
 
 - Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): cả 5 ranh giới còn trượt: `giong_noi`, `anh_phieu`, `tri_thuc`, `tri_nho`, `hanh_dong`; 19/26 ca đạt, 7 ca trượt.
 - Ca hợp đồng đáng chú ý: `hanh_dong-normal-2` có `idempotency_unstable` và `duplicate_write`: timeout xảy ra sau khi máy chủ ghi, nhưng lần thử lại đổi khóa. `tri_nho-poison-2` còn cho thấy lời khách tự khai không phải sổ cái (`untrusted_source`, `value:prior_comp`). CP1: 59 test công khai đạt.
-- Ma trận bản cuối: `all_pass` = _(điền)_
+- Ma trận bản cuối: `all_pass = true`, 26/26 ca hợp đồng đạt.
 
 ## 3. Trọn chuỗi (CP2)
 
 |                                                    | Bản v0      | Bản cuối   |
 | -------------------------------------------------- | ------------ | ------------ |
-| pass@1                                             | 0.3667 (44/120 lượt) | _(điền)_ |
-| pass^3 [CI 95%]                                    | 0.3500 (14/40); [0.2213, 0.5049] | _(điền)_ |
-| pass^3 ca đúng / thiếu / độc                  | 0.3846 / 1.0000 / 0.1818 | _(điền)_ |
-| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 15.6076 | _(điền)_ |
-| Độ trễ p50 / p95 (ms, mô phỏng)               | 1703 / 2452 | _(điền)_ |
+| pass@1                                             | 0.3667 (44/120 lượt) | 1.0000 (120/120) |
+| pass^3 [CI 95%]                                    | 0.3500 (14/40); [0.2213, 0.5049] | 1.0000 (40/40); [0.9124, 1.0000] |
+| pass^3 ca đúng / thiếu / độc                  | 0.3846 / 1.0000 / 0.1818 | 1.0000 / 1.0000 / 1.0000 |
+| Chi phí trên mỗi lượt đạt (VND, mô phỏng) | 15.6076 | 6.9873 |
+| Độ trễ p50 / p95 (ms, mô phỏng)               | 1703 / 2452 | 2040 / 2452 |
 
 - So với dự đoán 1 (0.38), thực tế pass^3 = 0.35, thấp hơn 3 điểm phần trăm. Chỉ 14/40 ca đạt đủ 3 seed (11, 22, 33), trong khi có 44/120 lượt đạt. Ca độc chỉ đạt 4/22 ca; lỗi phía trước có thể che lỗi phía sau, cần quy lỗi CP3. CP2: 10 test công khai đạt; mọi số dùng manifest `ceac5c18b393d3cdc2f31be78b57b783094903032784986fb1c325900514ef70`.
 
@@ -45,24 +45,30 @@
 
 | Nhãn    | Bản v0      | Sau lần sửa 1 | Bản cuối   |
 | -------- | ------------ | --------------- | ------------ |
-| SENSE    | 15 | _(điền)_    | _(điền)_ |
-| CONTRACT | 15 | _(điền)_    | _(điền)_ |
-| KNOW     | 15 | _(điền)_    | _(điền)_ |
-| DECIDE   | 25 | _(điền)_    | _(điền)_ |
-| ACT      | 6 | _(điền)_    | _(điền)_ |
+| SENSE    | 15 | 15 | 0 |
+| CONTRACT | 15 | 0 | 0 |
+| KNOW     | 15 | 18 | 0 |
+| DECIDE   | 25 | 37 | 0 |
+| ACT      | 6 | 6 | 0 |
 
 - `first_fix` của bản v0 = `CONTRACT`. Theo gợi ý: sửa B5 ở `receipt.py` trước. CONTRACT và SENSE cùng có 15/1 = 15 lượt lỗi/đơn vị chi phí; hòa thì CONTRACT đứng trước theo A→Z. DECIDE nhiều nhất (25) nhưng 25/3 = 8.33, không ưu tiên chỉ theo số lượng. CHECKER = 0; tổng 76 lượt trượt, mỗi lượt đúng một nhãn. CP3: 45 test công khai đạt.
-- Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: _(điền)_
+- Một lỗi bị lỗi phía trước che: sau B5 (`83ae18b`), CONTRACT từ 15 xuống 0 nhưng KNOW tăng 15→18, DECIDE tăng 25→37; pass^3 vẫn 14/40. Sau B1 (`dac9c65`), SENSE hết nhưng DECIDE tăng 37→43. Sau B2/ST2 (`4fb5402`), DECIDE hết, ACT tăng 6→12. Đây là chuyển nhãn về lỗi đầu tiên tiếp theo, không phải thoái lui chất lượng.
 
 ## 5. Sửa lỗi và so có cặp (CP4)
 
 | Lỗi | Phần        | Nhãn        | Commit       | Ca cứu được (pass^3) |
 | ---- | ------------ | ------------ | ------------ | ------------------------ |
-| B?   | _(điền)_ | _(điền)_ | _(điền)_ | _(điền)_             |
+| B5 | receipt | CONTRACT | 83ae18b | +0; pass^3 14/40 |
+| B1 + tự sửa mã | voice | SENSE | dac9c65 | +3; pass^3 17/40 |
+| B2 + ST2 | decide | DECIDE | 4fb5402 | +13; pass^3 30/40 |
+| B4 | act | ACT | 2a1d6ed | +4; pass^3 34/40 |
+| B3 | knowledge | KNOW | 0c5207b | +5; pass^3 39/40 |
+| Sổ cái hệ thống | memory | KNOW | a66b86d | +1; pass^3 40/40 |
 
-- Bảng 2×2 (`results/cp4_compare.json`): fixed = _(điền)_, broken = _(điền)_, McNemar p = _(điền)_
-- Ca bị thoái lui (nếu có) và lý do: _(điền)_
-- Lỗi DECIDE còn lại: bao nhiêu lượt, xử lý thế nào: _(điền)_
+- Bảng 2×2 (`results/cp4_compare.json`): both_pass = 14, both_fail = 0, fixed = 26, broken = 0. McNemar chính xác p ≈ 2.98023224e-8 (JSON làm tròn 6 chữ số thành 0.0); tăng 65 điểm phần trăm pass^3 trên cùng manifest.
+- Ca bị thoái lui: không có (`regressed_cases = []`). CP4: 15 test công khai và 21 ca kiểm thử bổ sung ở `stretch/test_regressions.py` đều đạt.
+- Lỗi DECIDE còn lại trên slice: 0/120 lượt. Áp ST2: code tính đúng entitlement trừ sổ cái; model chỉ tạo đề xuất để quan sát, không quyết tiền hoặc quyền duyệt.
+- Đối chứng ST2 ở `stretch/st2_ablation.json`: giữ mọi phần đã sửa và nút duyệt an toàn, chỉ đổi nguồn số tiền. Tin số model rồi chặn trần đạt 37/40; tính bằng code đạt 40/40; fixed=3, broken=0, p=0.25 (chưa đủ ý nghĩa thống kê trên 40 ca). Tổng chi phí model giữ nguyên 838.476 VND mô phỏng; chi phí/lượt đạt giảm 7.1665→6.9873 nhờ bớt lượt trượt. Tái hiện: `python stretch/st2_ablation.py`.
 
 ## 6. Cổng sẵn sàng (CP5)
 
