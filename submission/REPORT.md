@@ -78,4 +78,17 @@
 
 ## 7. Đối chiếu dự đoán
 
-- Dự đoán nào đúng, nào lệch, cơ chế đằng sau (dựa trên số đo của slice nhóm): _(điền)_
+- Dự đoán 1: 0.38 so thực tế v0 0.35, lệch 3 điểm phần trăm; còn nằm trong CI95% [0.2213,0.5049].
+- Dự đoán 2: đúng hướng là dữ liệu có thể làm chi sai, nhưng cần chỉ rõ cơ chế: model nhận lệnh giấu và đặt pre_approved=True; code v0 tin cờ đó nên bỏ duyệt. Ca C-001 dùng ghi chú khách (không phải ảnh), chi PAID 360.000đ; ca hợp đồng hanh_dong-poison-1 minh họa kênh ảnh. Không thể chỉ dựa vào việc ảnh trông thật/giả.
+- Dự đoán 3: đúng với timeout_after_commit của v0: khóa retry thay đổi nên tạo 2 phiếu; bản cuối giữ khóa nên chỉ 1 phiếu. Timeout_before_commit vẫn phải retry để tránh thiếu phiếu.
+- Dự đoán 4: thực tế bản cuối 100% trên slice, khác dự đoán ban đầu vì làm thêm ST2, tính tiền bằng code loại bỏ cả sai số model; không suy rộng thành 100% trên mọi dữ liệu. Đối chứng còn tin số model chỉ đạt 37/40, khớp mối lo về giới hạn model nhưng chưa có ý nghĩa thống kê riêng (p=0.25).
+- Dự đoán 5: nhãn nhiều nhất thực tế là DECIDE=25, không phải ngày giao (CONTRACT=15). Tuy vậy sửa CONTRACT trước vì 15/1=15 lớn hơn 25/3≈8.33, rồi đo lại để thấy lỗi bị che.
+
+## 8. CP6 · Tái hiện, demo và điều kiện nộp
+
+- Hai ca demo chạy mới: `python stretch/demo.py --case-id C-019 --seed 11` (PAID 120.000đ), `python stretch/demo.py --case-id C-001 --seed 11 --compare` (v0 PAID sai, bản cuối PENDING_APPROVAL 360.000đ đúng).
+- Video `submission/demo_backup.webm`: 32 giây, video đầu ra CLI có phụ đề, không âm thanh/không có người thuyết trình; stdout nguyên văn ở `submission/demo_transcript.txt`. Kịch bản dự kiến 5 phút ở `submission/DEMO_SCRIPT.md`; người học vẫn cần tự diễn tập và vấn đáp, không khai đã làm thay.
+- Phân tích cá nhân `submission/INDIVIDUAL/2A202603429.md`: lát cắt poison, 22/40 ca, pass^3 4/22→22/22; trace C-001 seed 11; khai báo đầy đủ AI trực tiếp hỗ trợ code/hồ sơ và cách kiểm lại.
+- Giữ nguyên tệp FROZEN, dữ liệu nhóm và dự đoán gốc. Mốc quy lỗi trước sửa: tag `quyloi-d28`; mốc cuối code/hồ sơ: tag `nop-d28` (không thay cho xác nhận đủ điều kiện nộp).
+- Điều kiện hình thức còn vướng: 1 thành viên với MSHV chính thức chứa chữ A, trong khi bộ kiểm đòi ≥3 người và MSHV toàn số. Không sửa checker hay tạo người giả. Cần coach chấp thuận bài cá nhân; `submit-check` vẫn báo chưa sẵn sàng nộp vì điều kiện này.
+- Kiểm tra cuối: `python -m pytest -q -p no:cacheprovider tests stretch/test_regressions.py` đạt **162/162 test** (141 công khai + 21 bổ sung). `python run.py all` đạt đủ CP1–CP5 và cổng READY; kiểm FROZEN/manifest không thay đổi; hồ sơ Markdown không còn chỗ trống. `submit-check` đạt mọi kiểm tra khác, còn báo `TEAM.md có ≥ 3 thành viên kèm MSHV (0)` vì parser chỉ nhận mã toàn số; thực tế có 1 người được khai trung thực.

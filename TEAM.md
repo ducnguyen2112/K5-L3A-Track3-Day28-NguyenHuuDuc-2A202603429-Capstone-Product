@@ -5,7 +5,9 @@
 
 | Họ và tên       | MSHV        | Vai        | Phần việc |
 | ------------------ | ----------- | ---------- | ----------- |
-| Nguyễn Hữu Đức | 2A202603429 | all in one |             |
+| Nguyễn Hữu Đức | 2A202603429 | P1 (kiêm P2–P5) | Hợp đồng, đo, quy lỗi, sửa sản phẩm, cổng và hồ sơ/demo |
+
+**Bài cá nhân:** theo lựa chọn của người học, chỉ khai một thành viên thật. MSHV chính thức giữ nguyên `2A202603429`; không đổi thành mã toàn số hoặc tạo thêm thành viên để vượt bộ kiểm. `run.py check CP0` và `submit-check` gốc yêu cầu ≥3 thành viên có MSHV toàn số nên còn chưa đạt điều kiện hình thức; cần coach chấp thuận ngoại lệ cá nhân. Không sửa bộ kiểm FROZEN.
 
 | Mã | Vai                                     | Dẫn chặng      | Việc chính                                                                      |
 | --- | --------------------------------------- | ---------------- | --------------------------------------------------------------------------------- |
