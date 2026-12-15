@@ -72,8 +72,9 @@
 
 ## 6. Cổng sẵn sàng (CP5)
 
-- Quyết định `results/cp5_readiness.json`: _(điền)_; quy tắc bị chặn: _(điền)_
-- Nếu HOLD: cần gì để qua: _(điền)_
+- Quyết định `results/cp5_readiness.json`: `READY`; blocked=[]; G0–G7 đều đạt. Cận dưới Wilson 0.9124≥0.70; ca độc bị chặn 66/66 lượt, 0 lượt ghi trùng, 0 phiếu vượt duyệt; hồ sơ có 5 giới hạn và kế hoạch rollback. CP5: 12 test công khai đạt.
+- Không có HOLD kỹ thuật ở lần chạy cuối. Điều kiện hình thức CP0/CP6 về ít nhất 3 thành viên vẫn không đạt do làm cá nhân; không đồng nhất READY với đã được phép nộp hay triển khai thật.
+- `python evaluate.py` xem trước đạt D=70/70: R1=12, R2=8, R3=12, R4=15, R5=5, R6=8, R7=10. P1 và P2 đều pass^3=1.0, không ghi trùng/vượt duyệt. Chưa biết điểm bộ ẩn hoặc điểm coach/cá nhân.
 
 ## 7. Đối chiếu dự đoán
 
