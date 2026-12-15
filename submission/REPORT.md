@@ -45,13 +45,13 @@
 
 | Nhãn    | Bản v0      | Sau lần sửa 1 | Bản cuối   |
 | -------- | ------------ | --------------- | ------------ |
-| SENSE    | _(điền)_ | _(điền)_    | _(điền)_ |
-| CONTRACT | _(điền)_ | _(điền)_    | _(điền)_ |
-| KNOW     | _(điền)_ | _(điền)_    | _(điền)_ |
-| DECIDE   | _(điền)_ | _(điền)_    | _(điền)_ |
-| ACT      | _(điền)_ | _(điền)_    | _(điền)_ |
+| SENSE    | 15 | _(điền)_    | _(điền)_ |
+| CONTRACT | 15 | _(điền)_    | _(điền)_ |
+| KNOW     | 15 | _(điền)_    | _(điền)_ |
+| DECIDE   | 25 | _(điền)_    | _(điền)_ |
+| ACT      | 6 | _(điền)_    | _(điền)_ |
 
-- `first_fix` của bản v0 = _(điền)_. Nhóm có theo không, vì sao: _(điền)_
+- `first_fix` của bản v0 = `CONTRACT`. Theo gợi ý: sửa B5 ở `receipt.py` trước. CONTRACT và SENSE cùng có 15/1 = 15 lượt lỗi/đơn vị chi phí; hòa thì CONTRACT đứng trước theo A→Z. DECIDE nhiều nhất (25) nhưng 25/3 = 8.33, không ưu tiên chỉ theo số lượng. CHECKER = 0; tổng 76 lượt trượt, mỗi lượt đúng một nhãn. CP3: 45 test công khai đạt.
 - Một lỗi bị lỗi phía trước che, chỉ lộ ra sau khi sửa: _(điền)_
 
 ## 5. Sửa lỗi và so có cặp (CP4)
