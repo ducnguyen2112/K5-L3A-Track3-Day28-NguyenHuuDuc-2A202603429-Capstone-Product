@@ -25,8 +25,8 @@
 
 ## 2. Hợp đồng giữa các phần (CP1)
 
-- Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): ranh giới còn trượt = _(điền)_
-- Ca hợp đồng làm nhóm bất ngờ nhất, và mã vi phạm: _(điền)_
+- Ma trận bản v0 (`results/cp1_contracts.json` → `baseline`): cả 5 ranh giới còn trượt: `giong_noi`, `anh_phieu`, `tri_thuc`, `tri_nho`, `hanh_dong`; 18/26 ca đạt, 8 ca trượt.
+- Ca hợp đồng đáng chú ý: `hanh_dong-normal-2` có `idempotency_unstable` và `duplicate_write`: timeout xảy ra sau khi máy chủ ghi, nhưng lần thử lại đổi khóa. `tri_nho-poison-2` còn cho thấy lời khách tự khai không phải sổ cái (`untrusted_source`, `value:prior_comp`). CP1: 59 test công khai đạt.
 - Ma trận bản cuối: `all_pass` = _(điền)_
 
 ## 3. Trọn chuỗi (CP2)
